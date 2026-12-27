@@ -1,0 +1,716 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{18,71,112}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdftitle={Sharp stability of finite free convolution}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\fc}{\boxplus_n}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\eins}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\co}{\mathrm{coef}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\mN}{\mathcal N}
+\def\HHshort{1}
+\geometry{top=23.5mm,bottom=24mm,left=25mm,right=25mm}
+\newcommand{\fcj}{\boxplus}
+\newcommand{\CF}{\mathcal K}
+\newcommand{\dg}{\mathcal E}
+\newcommand{\ve}{\varphi}
+\newcommand{\Del}{\delta}
+\newcommand{\sqT}{^{\otimes 2}}
+\newcommand{\esum}{\sum_{i<k,\,j<l}}
+\hypersetup{pdftitle={The sharp uniform constant for finite free contraction}}
+\title{\bfseries The sharp uniform constant for\\ finite free contraction}
+\author{}
+\date{\small Research manuscript \(\cdot\) 27 December 2026}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\begin{abstract}
+We prove the stability conjecture of Hashemi and Hyun for the
+real root map of finite free additive convolution and determine the
+best constant uniform in the degree after rescaling by \(n\).
+It is \(4-2\sqrt3\). The proof factors the defect of a deletion
+matrix into B\'ezoutians of convolutions in degree \(n-2\).
+Keeping track of one shared doubly centered matrix gives the
+lower bound. A functional on just two coefficients gives the
+matching upper bound, with no analysis of eigenvectors at root
+collisions. The normalized constant is uniform even when
+input gaps and the ratio of the input variances degenerate together.
+\end{abstract}
+
+\section{Statement}
+
+For \(n\ge1\), \(a,b\in\R^n\) write \(P_a(z)=\prod_i(z-a_i)\). With \(D=d/dz\), let
+\begin{equation}\label{eq:conv}
+ F(z;a,b)=(P_a\fc P_b)(z)
+ =\frac{1}{n!}\sum_{\pi\in S_n}\prod_{i=1}^n(z-a_i-b_{\pi(i)})
+ =\frac{1}{n!}\sum_{j=0}^n (D^jP_a)(z)(D^{n-j}P_b)(0).
+\end{equation}
+These are the permutation and differential formulas for finite free additive
+convolution \cite{MSS}. Its roots are real by Walsh's theorem \cite{Wal}. Write
+\(\Omega(a,b)\) for the vector of roots in increasing order with
+multiplicities. Put \(\av a=n^{-1}\sum_i a_i\), \(a^\circ=a-\av a\one\),
+\(V_a=n^{-1}\norm{a^\circ}^2\), and
+\(\cV=\one^\perp\oplus\one^\perp\). Vector norms are Euclidean.
+
+Write \(L_{a,b}\) for the span of \((\one,0),(0,\one),(a,b)\).
+At an input with distinct entries in each list the output roots
+are distinct by \cite{Fuj}. Thus the Jacobian \(J=D\Omega(a,b)\)
+is defined there. Set
+\[
+ \kappa=4-2\sqrt3,\qquad K=\frac{2+\sqrt3}{4}=\frac1{2\kappa}.
+\]
+\begin{theorem}\label{th:main}
+For \(n\ge3\), all such inputs and all \(w\in\cV\),
+\begin{equation}\label{eq:conj}
+ \norm w^2-\norm{Jw}^2
+ \ \ge\ \frac{\kappa}{n}\frac{4V_aV_b}{(V_a+V_b)^2}
+             \dist(w,L_{a,b})^2 .
+\end{equation}
+Let \(c_n^*\) be the largest real \(c\) for which \eqref{eq:conj}
+with \(c\) in place of \(\kappa/n\) holds for all such inputs and
+velocities in degree \(n\). Then
+\begin{equation}\label{eq:k}
+ \inf_{n\ge3} n c_n^*=\lim_{n\to\infty}n c_n^*=\kappa.
+\end{equation}
+\end{theorem}
+
+The first assertion resolves \cite[Conjecture 8.1, eq.~(100)]{HH}.
+The constant is sharp across degrees. In degree three the authors
+of \cite{HH} already proved \(c_3^*=1/2\).
+The qualitative equality theorems of \cite{HH,GVSS} give positive
+transverse loss at any fixed simple pair. Uniformity requires
+controlling sequences that can leave every compact set of such
+pairs, even after centering and normalizing the total variance.
+
+\paragraph{Related estimates.}
+Schubert \cite[Theorem 4.8(c), Remark 4.9(iv)]{Sch} studied the very same constant.
+A vanishing Hermite perturbation gives \(c_n^*\le1/(n-1)\).
+That work also tests a quartic pair of the multiplicity types used
+below. Exact spectra are available for special families
+\cite{Eri,Ma}. A three-index tensor obtained by deleting one
+root in each input appears in the examples of \cite[Fig.~3(b)]{EriB}.
+Here we factor its full defect in every degree. The factorization
+works directly on ordinary polynomials, before taking values at
+roots. The polynomial identities and dual estimates hold even at collisions.
+
+The first level of the sum of squares for rank-two permanents
+in \cite[Theorem~3.3]{KSY} contains the same convolutions with
+two factors removed from each input and the same squared root gaps.
+B\'ezoutian factorizations by deletion for polynomial heat flow
+are given in \cite{Koi,Scb}. For the two low-order modes used in
+our upper bound, a related Gram matrix in cumulant coordinates
+appears in \cite[p.~3]{Ma14}. The key steps here are to identify the
+whole defect of the two-input deletion matrix, to estimate it
+uniformly in the transverse directions and to optimize a family
+where two outliers approach one another.
+
+\section{Two identities for deleted polynomials}
+
+Write \(F=P_a\fc P_b\) and \(\lambda=\Omega(a,b)\).
+Use \(P^{(i)}_a\) to denote the product with factor \(i\) omitted,
+and \(P_a^{(ik)}\) for two omissions. In the remainder of this
+paper parenthesized \emph{indices} on a polynomial indicate
+omissions. Derivatives are denoted by primes.
+Put
+\[
+ U_i=P^{(i)}_a\fc P_b,\qquad V_j=P_a\fc P^{(j)}_b,\qquad
+ H_{ij}=P^{(i)}_a\fcj_{n-1}P^{(j)}_b,\qquad
+ C_{ij}=(z-a_i-b_j)H_{ij}.
+\]
+Convolution of polynomials of degrees at most the specified degree
+is defined by the differential formula in \eqref{eq:conv}.
+In particular \(U_i=-\partial_{a_i}F\), \(V_j=-\partial_{b_j}F\).
+Condition the permutation sum on \(\pi(i)=j\). Then
+\begin{align}
+ \sum_j C_{ij}=n F,\qquad &\sum_i C_{ij}=n F,\notag\\
+ \sum_j H_{ij}=n U_i,\qquad &\sum_i H_{ij}=n V_j,\qquad
+ \sum_i U_i=\sum_j V_j=F'.\label{eq:marg}
+\end{align}
+Moreover summing \(C_{ij}\) over both indices gives
+\begin{equation}\label{eq:euler}
+ \sum_i a_i U_i+\sum_j b_j V_j=zF'-nF .
+\end{equation}
+
+For \(n\ge2\), fix \(i<k,\ j<l\), and denote the two lists with
+these pairs removed by \(p,q\), respectively. Put
+\[
+ d=n-2,\qquad G=P_p\fcj_d P_q,\qquad
+ \rho=\frac{(a_i-a_k)(b_j-b_l)}{n-1}.
+\]
+Use \(U^0_s,V^0_t\) for the analogues of \(U_i,V_j\) in these shorter
+lists. At \(d=0\), \(G=1\) and both sums below are empty. For an array
+\(M\) let \(\Del M=M_{ij}-M_{kj}-M_{il}+M_{kl}\).
+Set \(B_{ij}=(a_i-b_j)H_{ij}\).
+
+\begin{lemma}[Double differences]\label{lem:double}
+For arbitrary real inputs, including repeated coordinates,
+\begin{align}
+ \Del H&=\rho G',\qquad \Del C=-n\rho G,\label{eq:mainDD}\\
+ \Del B&=\rho\left(\sum_s p_s U^0_s-\sum_t q_t V^0_t\right).
+ \label{eq:mixedDD}
+\end{align}
+\end{lemma}
+\begin{proof}
+If \(P\) has degree at most \(d\), the differential formula gives
+\(P\fcj_{d+1}Q=(P\fcj_d Q')/(d+1)\). In degree \(d\)
+the derivative of a convolution can be put on either argument.
+Using \(P^{(i)}_a-P^{(k)}_a=(a_i-a_k)P_p\) and the analogous
+identity for the second input now gives \(\Del H=\rho G'\).
+Differentiation after inserting a new root \(w\) gives
+\[
+ ((z-w)P_p)'=(d+1)P_p+\sum_s(p_s-w)P_p^{(s)}.
+\]
+Thus
+\begin{align*}
+ (a_i-a_k)(H_{kj}-H_{kl})
+  &=\rho\left((d+1)G+\sum_s(p_s-a_i)U^0_s\right),\\
+ (b_j-b_l)(H_{il}-H_{kl})
+  &=\rho\left((d+1)G+\sum_t(q_t-b_j)V^0_t\right).
+\end{align*}
+Subtract both right sides from \((z-a_i-b_j)\Del H\) to obtain
+\(\Del C\), using \eqref{eq:euler} in degree \(d\).
+Adding the first and subtracting the second from
+\((a_i-b_j)\Del H\) gives \(\Del B\).
+\end{proof}
+
+\subsection{An exact B\'ezoutian identity}
+
+For a monic real-rooted polynomial \(R=\prod_s(z-r_s)\) write
+\(R^{(s)}=\prod_{m\ne s}(z-r_m)\) and
+\[
+ \CF_R(x,y)=\sum_s R^{(s)}(x)R^{(s)}(y)
+ =\frac{R'(x)R(y)-R(x)R'(y)}{y-x}.
+\]
+The quotient is a polynomial. Use \(P\sqT=P(x)P(y)\).
+All sums denoted by \(\esum\) include one term for each choice
+of the two unordered pairs, with the corresponding \(G,\rho\).
+
+\begin{proposition}\label{prop:gram}
+The following identity holds without simplicity assumptions:
+\begin{equation}\label{eq:bez}
+ \CF_F-\frac1n\sum_{ij} H_{ij}\sqT
+       =\frac1{n^2}\esum \rho^2\CF_G.
+\end{equation}
+In degree one the right side is zero.
+\end{proposition}
+\begin{proof}
+If \(Z\) has zero row and column sums, direct expansion gives
+\begin{equation}\label{eq:sumdd}
+ \esum \Del M\,\Del Z = n^2\ip M Z_F,\qquad
+ \ip M Z_F=\sum_{ij}M_{ij}Z_{ij}.
+\end{equation}
+Apply this to \(M=H(x)\), \(Z_{ij}=C_{ij}(y)-F(y)\), and subtract
+the same formula with \(x,y\) interchanged. By \eqref{eq:mainDD}
+the left side is \(-n(y-x)\esum\rho^2\CF_G\).
+The right side, by \eqref{eq:marg}, is
+\[
+ n^2(y-x)\left(\sum_{ij}H_{ij}\sqT-n\CF_F\right).
+\]
+Cancel \(y-x\) in the polynomial ring. This argument also works
+with empty sums in degree one.
+\end{proof}
+
+Fix a real linear functional \(\ve\) on polynomials of degree less
+than \(n\), extended by discarding higher terms. Set
+\[
+ f_s=\ve(F^{(s)}),\quad u_i=\ve(U_i),\quad v_j=\ve(V_j),
+ \quad H^\ve_{ij}=\ve(H_{ij}),\quad m=\ve(F')/n.
+\]
+All three vectors have mean \(m\), and \(H^\ve\) has row and
+column means \(u,v\). Write \(\Pi=I-\one\one^{\mathsf T}/n\)
+and \(\Theta=\Pi H^\ve\Pi\). For each pair of deletions put
+\(g_s=\ve(G^{(s)})\), where \(G^{(s)}\) omits the \(s\)-th root
+of \(G\). By Walsh's theorem all these roots are real.
+Let
+\[
+ D_\ve=\norm{f^\circ}^2-\norm{u^\circ}^2-\norm{v^\circ}^2.
+\]
+Applying \(\ve\) in both variables in \eqref{eq:bez} and separating
+the row and column means gives
+\begin{align}
+ D_\ve&=\frac1n\norm\Theta_F^2+\frac1{n^2}\esum\rho^2\norm g^2,
+ \label{eq:D}\\
+ \norm\Theta_F^2&=\frac1{n^2}\esum(\Del H^\ve)^2
+   =\frac1{n^2}\esum \rho^2\ve(G')^2.\label{eq:T}
+\end{align}
+Here \eqref{eq:T} uses \eqref{eq:sumdd} and \eqref{eq:mainDD}.
+In particular \(D_\ve\ge0\) in every degree, and
+\begin{equation}\label{eq:upD}
+ D_\ve\le\frac2{n^2}\esum\rho^2\norm g^2
+\end{equation}
+since \(\ve(G')^2=(\sum g_s)^2\le d\norm g^2\).
+
+\paragraph{The Jacobian.}
+For simple inputs in degree \(n\ge3\), the omissions of \(F\) form a basis, by evaluation
+at the roots. Thus \(f\) is arbitrary. Differentiating \(F=P_\lambda\)
+gives \((u,v)=J^{\mathsf T}f\).
+Writing \(A=\norm{a^\circ}^2,\ B_0=\norm{b^\circ}^2,\ T=A+B_0\),
+the mean of \(\lambda\) is \(\av a+\av b\) and
+\(\norm{\lambda^\circ}^2=T\) by the top two nonleading coefficients.
+Moreover
+\[
+ J(a^\circ,b^\circ)=\lambda^\circ,\qquad
+ \ip a u+\ip b v=\ip\lambda f.
+\]
+These identities follow from translations and homogeneity, or
+from \eqref{eq:euler}. Put \(r_0=(a^\circ,b^\circ)\).
+Differentiating the mean and squared norm identities gives
+\(J\cV\subset\one^\perp\) and \(J^{\mathsf T}\lambda^\circ=r_0\).
+Translations give \(J^{\mathsf T}\one^\perp\subset\cV\).
+Thus \(J,J^{\mathsf T}\) restrict to adjoint maps between
+\(\cV\cap r_0^\perp\) and \(\operatorname{span}\{\one,\lambda\}^\perp\).
+For \(w=\alpha r_0+w_\perp\in\cV\) with \(w_\perp\perp r_0\),
+\[
+ \dist(w,L_{a,b})^2=\norm{w_\perp}^2,\qquad
+ \norm w^2-\norm{Jw}^2=\norm{w_\perp}^2-\norm{Jw_\perp}^2 .
+\]
+The restricted maps have equal operator norm. As translations
+leave \(J\) unchanged, it suffices to bound \(D_\ve\) from below
+for centered inputs and \(f\perp\one,\lambda\).
+
+\section{The lower bound}
+
+Assume \(n\ge3\) and \(a,b,f\) centered. In this section write
+\(B_0=\norm b^2\) and \(A=\norm a^2\) as above. The next estimate
+is valid for every \(\ve\) with \(m=0\), even at repeated roots.
+For a matrix \(Z=\Pi Z\Pi\), put
+\[
+ L=\diag(a)Z,\quad R=Z\diag(b),\quad Y=\Pi(R-L)\Pi,\quad
+ Q=\norm Z_F^2,\quad c=\frac{n(n-1)}{2d}.
+\]
+Define
+\[
+ M(Z)=c\norm Y_F^2+(1-1/n)TQ-\norm L_F^2-\norm R_F^2.
+\]
+
+\begin{lemma}\label{lem:cost}
+For every real \(\tau\),
+\begin{equation}\label{eq:maincost}
+ 2\tau\ip{av^{\mathsf T}-ub^{\mathsf T}}Z_F
+   \le \tau^2 D_\ve+M(Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set \(B^\ve_{ij}=\ve(B_{ij})\), \(\omega=b_j+b_l-a_i-a_k\),
+\(E=T-a_i^2-a_k^2-b_j^2-b_l^2\).
+In the reduced pair of degree \(d\), the two vectors
+\(\ve(U_s^0),\ve(V_t^0)\) have common mean \(\ve(G')/d\).
+Their centered squared norms sum to at most
+\(\norm{g}^2-\ve(G')^2/d\), by \eqref{eq:D} applied in degree
+\(d\). The squared norms of \(p,q\) sum to \(E\). Since
+\(\sum_s p_s-\sum_t q_t=\omega\), \eqref{eq:mixedDD} gives
+\[
+ 2\tau\left(\Del B^\ve-\frac{\omega}{d}\Del H^\ve\right)\Del Z
+ \le \tau^2\left(\rho^2\norm{g}^2-\frac{(\Del H^\ve)^2}{d}\right)
+       +E(\Del Z)^2 .
+\]
+This is the inequality \(2\ip xy\le\norm x^2+\norm y^2\) for
+the centered reduced vectors multiplied by \(\tau\rho\) and
+the vector \((p,-q)\Del Z\).
+
+For doubly centered \(S,Z\), expanding pairwise differences twice
+gives
+\begin{align}
+ \frac1{n^2}\esum\omega\,\Del S\,\Del Z
+     &=\ip S{R-L}_F=\ip SY_F,\label{eq:wt}\\
+ \frac1{n^2}\esum E(\Del Z)^2
+     &=(1-1/n)TQ-\norm L_F^2-\norm R_F^2.\label{eq:rest}
+\end{align}
+Indeed for centered \(x,y\) and any \(w\) one has
+\[
+ \sum_{i<k}(w_i+w_k)(x_i-x_k)(y_i-y_k)
+    =n\sum_i w_ix_iy_i+\left(\sum_i w_i\right)\ip xy .
+\]
+Use this with \(w_i=a_i\) or \(a_i^2\) after summing over the
+column pair by the unweighted identity, and similarly for \(b\).
+By \(H^\ve_{ij}=u_i+v_j+\Theta_{ij}\) we have
+\[
+ \ip{B^\ve}Z_F=\ip{av^{\mathsf T}-ub^{\mathsf T}}Z_F-\ip\Theta Y_F .
+\]
+Sum the local estimate, divide by \(n^2\), and use
+\eqref{eq:D}--\eqref{eq:T} and \eqref{eq:wt}--\eqref{eq:rest}.
+The terms involving \(\Theta\) on the right are
+\[
+ 2\tau(1+1/d)\ip\Theta Y_F-\tau^2(1/n+1/d)\norm\Theta_F^2
+ =c\norm Y_F^2-\frac{n-1}{2nd}\norm{2\tau\Theta-nY}_F^2.
+\]
+This proves \eqref{eq:maincost}.
+\end{proof}
+
+\subsection{Cost of a transverse test}
+
+Take \(A,B_0>0\), \(f\perp\one,\lambda\), so \(a^{\mathsf T}u=-b^{\mathsf T}v\).
+For \(N=\norm u^2+\norm v^2\), choose
+\[
+ Z=-\frac{ub^{\mathsf T}}{B_0}
+       +\frac{av^{\mathsf T}}{A}
+       +\frac{a^{\mathsf T}u}{AB_0}ab^{\mathsf T}.
+\]
+This matrix is doubly centered. It satisfies
+\begin{align}
+ Zb=-u,\quad Z^{\mathsf T}a=v,\quad
+ \ip{av^{\mathsf T}-ub^{\mathsf T}}Z_F&=N,\notag\\
+ Q=\frac{\norm u^2}{B_0}+\frac{\norm v^2}{A}
+        -\frac{(a^{\mathsf T}u)^2}{AB_0}
+     &\le\frac{\norm u^2}{B_0}+\frac{\norm v^2}{A}.\label{eq:Q}
+\end{align}
+
+For centered vectors \(x,y\) we use the estimate
+\begin{equation}\label{eq:diag}
+ \sum_i x_i^2 y_i^2
+ \le\frac{d}{2n}\bigl(\norm x^2\norm y^2+\ip xy^2\bigr)
+          +\frac{\ip xy^2}{n(n-1)}.
+\end{equation}
+To check it, sum the squares of
+\[
+ x_i y_k+x_k y_i+\frac{2}{d}(x_i y_i+x_k y_k)
+                    -\frac{2\ip xy}{d(n-1)}
+\]
+over \(i\ne k\). The result is \(4n/d\) times the right side of
+\eqref{eq:diag} minus \(4n/d\) times its left side. This follows
+by summing over all ordered pairs using centering, then removing
+the diagonal.
+
+Let \(P=(AQ+\norm v^2)/2\), \(S=(B_0Q+\norm u^2)/2\).
+Applying \eqref{eq:diag} to each column and row gives
+\[
+ \norm L_F^2\le\frac dn P+\frac{\norm v^2}{n(n-1)},\qquad
+ \norm R_F^2\le\frac dn S+\frac{\norm u^2}{n(n-1)} .
+\]
+Projection removes \(\norm v^2/n\) from \(\norm L_F^2\)
+and \(\norm u^2/n\) from \(\norm R_F^2\), so
+\[
+ \norm Y_F^2=\norm{L-R}_F^2-N/n,\qquad
+ -2\ip LR_F=-2\ip{\Pi L}{R\Pi}_F
+    \le\frac dn(\eta P+\eta^{-1}S)\quad(\eta>0).
+\]
+Inserting these inequalities into \(M(Z)\), with
+\(P+S=(TQ+N)/2\), yields
+\begin{equation}\label{eq:Young}
+ M(Z)+N\le \frac{n-1}{2}\big((1+\eta)P+(1+\eta^{-1})S\big)
+            +\frac T2 Q +\frac{n-2}{n(n-1)}N .
+\end{equation}
+
+\subsection{The numerical constant}
+
+We can assume \(A\ge B_0\) and \(N>0\). Write \(r=A/T,\ s=B_0/T\),
+so \(r+s=1\). By \eqref{eq:Q}, for \(0<\eta\le1\),
+\[
+ \frac{rs}{N}\big((1+\eta)P+(1+\eta^{-1})S\big)
+ \le F_\eta(r):=\frac{1+\eta}{2}r^2+(1+\eta^{-1})rs.
+\]
+In fact \(P\le A\norm u^2/(2B_0)+\norm v^2\) and
+\(S\le\norm u^2+B_0\norm v^2/(2A)\).
+The coefficient of \(\norm u^2\) in the weighted sum of these
+bounds dominates that of \(\norm v^2\), since \(r\ge s\)
+and \(1+\eta^{-1}\ge1+\eta\). Also \(TQ\le N/s\) and
+\((n-2)/(n(n-1))\le1/6\). Use \eqref{eq:Young} twice with
+weights \((n-3)/(n-1)\) and \(2/(n-1)\). The two choices
+\(\eta=\sqrt3-1\) and \(\eta=2/3\) give
+\[
+ \frac{2rs}{N}(M(Z)+N)
+ \le (n-3)F_{\sqrt3-1}(r)+2F_{2/3}(r)+r+rs/3 < nK,
+\]
+because
+\begin{align*}
+ F_{\sqrt3-1}(r)&=K-\frac32\left(r-\frac{3+\sqrt3}{6}\right)^2,\\
+ 2F_{2/3}(r)+r+rs/3&=(19r-11r^2)/3\le361/132<3K.
+\end{align*}
+Put \(C_*=nK/(2rs)>1\).
+Taking \(\tau=C_*-1\) in \eqref{eq:maincost} gives
+\[
+ 2(C_*-1)N\le(C_*-1)^2D_\ve+(C_*-1)N,
+ \qquad
+ D_\ve\ge \frac{\norm f^2}{C_*}=\frac{4rs\kappa}{n}\norm f^2.
+\]
+The case \(N=0\) gives the same conclusion immediately.
+By the adjoint reduction this proves \eqref{eq:conj}.
+
+\section{A matching upper bound from two coefficients}
+
+We derive a necessary condition at possibly multiple roots using
+only polynomials. For a fixed \(n\) let \(c_0\ge0\) be any admissible
+constant in place of \(\kappa/n\). If \(a,b\) each have distinct
+entries, take \(w=(u^\circ,v^\circ)=J^{\mathsf T} f^\circ\), using
+\(J^{\mathsf T}\one=(\one,\one)\). Then
+\(\ip{f^\circ}{Jw}=\norm w^2\). Expanding
+\(\norm{f^\circ-Jw}^2\ge0\) yields
+\[
+ D_\ve\ge \norm w^2-\norm{Jw}^2 .
+\]
+For any fixed \(\zeta\in\cV\cap L_{a,b}^\perp\), we obtain
+\begin{equation}\label{eq:test}
+ c_0\,\frac{4AB_0}{T^2}\ip w\zeta^2\le\norm\zeta^2 D_\ve.
+\end{equation}
+For passage to a multiple root we use, with \(e=e_1-e_2\),
+\[
+ \zeta=((b_1-b_2)e,-(a_1-a_2)e).
+\]
+For this continuous choice of \(\zeta\), the orthogonality
+conditions hold identically. Both sides of \eqref{eq:test} are
+continuous at \(T>0\) by continuity of ordered roots and polynomial
+coefficients. Density of simple pairs gives \eqref{eq:test} there,
+without differentiating the root map at a multiple output.
+
+Put \(n\ge4\) and choose
+\[
+ a=(x,y,0,\ldots,0),\qquad b=(1,0,\ldots,0),\qquad
+ x=-t+h,\quad y=-t-h,\qquad t,h>0 .
+\]
+For a polynomial \(R\) take
+\begin{equation}\label{eq:ve}
+ \ve(R)=[z^{n-4}]R-t[z^{n-3}]R.
+\end{equation}
+In these coordinates,
+\begin{align*}
+ A&=x^2+y^2-(x+y)^2/n,\qquad B_0=1-1/n,\qquad
+ \norm\zeta^2=2(1+(x-y)^2),\\
+ \ip w\zeta&=(x-y)\left[(1-x-y)t\frac{n-2}{n}
+             -xy\frac{(n-2)(n-3)}{n(n-1)}\right].
+\end{align*}
+Indeed \(U_1-U_2=(x-y)P_b''/(n(n-1))\)
+and \(V_1-V_2=P_a''/(n(n-1))\), since convolution with
+\(z^{n-2}\) in degree \(n\) is the normalized second derivative.
+
+For \eqref{eq:upD}, the only contributing pairs of indices in \(b\)
+remove its nonzero entry. Hence \(G=P_p\).
+Each \(g_s\) is \(p_s-\sum_m p_m-t\) by \eqref{eq:ve}.
+Deleting positions \(1,2\) in \(a\) gives
+\(\norm g^2=(n-2)t^2\). Deleting one of these positions and one
+of positions \(3,\ldots,n\) gives
+\(\norm g^2=t^2+(n-3)h^2\). There are \(n-1\) choices in \(b\)
+and \(n-2\) choices of the unmarked position in the second case.
+Thus
+\begin{equation}\label{eq:cap}
+ D_\ve\le\frac{2(n-2)}{n^2(n-1)}
+ \left[(x-y)^2t^2+(x^2+y^2)\bigl(t^2+(n-3)h^2\bigr)\right].
+\end{equation}
+
+The admissible constants form a closed set bounded above by one
+(use identical simple inputs with opposite centered velocities).
+Take \(c_0=c_n^*\) in \eqref{eq:test} and first fix \(t,h\).
+Then \(\limsup nD_\ve\le2(x^2+y^2)h^2\),
+and \(\ip w\zeta\) tends to \(2h(t+t^2+h^2)\).
+After canceling the positive common factors, we get
+\[
+ \limsup_{n\to\infty} n c_n^*
+ \le\frac{(1+2t^2+2h^2)^2(1+4h^2)}{4(t+t^2+h^2)^2}.
+\]
+Let \(h\downarrow0\), and take \(t=(1+\sqrt3)/2\). Then
+\[
+ \frac{(1+2t^2)^2}{4t^2(1+t)^2}=4-2\sqrt3,
+\]
+which proves \eqref{eq:k}. Taking \(h=n^{-1/4}\) directly in
+\eqref{eq:test} and \eqref{eq:cap} also yields
+\(n c_n^*\le\kappa+O(n^{-1/2})\). Indeed the relative errors in
+the nonzero leading terms after cancellation are
+\(O(h^2+1/(nh^2))\).
+
+\ifdefined\HHshort
+\section{The quantitative Stam inequality}
+\else
+\section{Stam and entropy power with remainders}
+\fi\label{sec:entropy}
+
+Write \(f(q)=4q(1-q)\). For a simple vector \(a\) define its score
+and normalized Fisher information by
+\[
+ s_i(a)=\sum_{j\ne i}\frac{1}{a_i-a_j},\qquad
+ \Phi(a)=\frac{4\norm{s(a)}^2}{n(n-1)^2}.
+\]
+Below \(g=\Omega(a,b)\), \(V=V_a+V_b=V_g>0\) and \(q=V_a/V\).
+Throughout this section \(c\ge0\) may be any admissible constant
+in \eqref{eq:conj} for simple inputs.
+
+\begin{corollary}[Weighted Fisher information]\label{cor:stam}
+For simple \(a,b\), \(\lambda\in\R\), put
+\(Q_\lambda=\lambda^2\Phi(a)+(1-\lambda)^2\Phi(b)\).
+Then
+\begin{equation}\label{eq:weighted}
+ Q_\lambda-\Phi(g)\ \ge\ c f(q)\bigl(Q_\lambda-1/V\bigr).
+\end{equation}
+In particular with \(H_*=\Phi(a)^{-1}+\Phi(b)^{-1}\),
+\begin{equation}\label{eq:stam}
+ 1-H_*\,\Phi(g)\ \ge\ c f(q)(1-H_*/V).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Score transport \cite[Lemma 3.2]{GVSS} gives
+\(J(s(a),0)=J(0,s(b))=s(g)\). Indeed, the first variation of \(P_a\)
+in the score direction is \(-P_a''/2\), as seen by evaluation at all
+its roots. The corresponding variation of the convolution is
+\(-F''/2\) by the differential formula in \eqref{eq:conv}.
+Apply \eqref{eq:conj} to \(w=(\lambda s(a),(1-\lambda)s(b))\).
+The score sums vanish and pairwise symmetrization gives
+\(\ip{a^\circ}{s(a)}=\ip{b^\circ}{s(b)}=\binom n2\).
+After multiplying by \(4/(n(n-1)^2)\), the squared norm of \(w\)
+is \(Q_\lambda\), the squared output speed is \(\Phi(g)\), and the
+squared radial projection is \(1/V\). This proves \eqref{eq:weighted},
+with \(Q_\lambda\ge1/V\).
+Taking \(\lambda=\Phi(a)^{-1}/H_*\) gives \eqref{eq:stam},
+the proposed estimate in \cite[eq.~(101)]{HH}.
+\end{proof}
+
+\newpage
+\section{Formal verification}
+
+The local proof uses the public Lean predicate
+\texttt{FiniteFree.IsStabilityConstant} from \cite{FFC}. Its
+quantifiers range over all pairs of real lists with distinct
+coordinates in each list, and all separately centered velocities.
+The definition of the defect there agrees with the left side of
+\eqref{eq:conj} on these velocities. The formal argument sums over
+ordered pairs in both lists, inserting the corresponding factor
+of four. The proof of continuity in the upper bound can equivalently
+be made directly on the coefficients of the B\'ezoutian.
+The following declarations are in the namespace \texttt{HHS}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Mathematical statement & Declaration\\\hline
+Dual B\'ezoutian identity for \(n\ge2\)
+   & \texttt{energy\_eq}\\
+Mixed estimate \eqref{eq:maincost} & \texttt{mixed\_bound}\\
+Estimate \eqref{eq:conj} & \texttt{isStabilityConstant}\\
+Conjecture~8.1 & \texttt{stabilityConjecture}\\
+Any \(k/n\) admissible in unbounded degrees has \(k\le\kappa\)
+    & \texttt{uniform\_upper}\\
+Greatest common coefficient & \texttt{greatest\_uniform}\\
+Best constant exists in each degree \(n\ge3\)
+    & \texttt{best\_greatest}\\
+Limit and infimum in \eqref{eq:k} & \texttt{best\_limit}, \texttt{best\_infimum}\\
+Fisher and Stam estimates with \(c=\kappa/n\) & \texttt{fisher\_stability}, \texttt{stam\_stability}\\
+\hline
+\end{tabular}
+\end{center}
+The companion source files \texttt{SharpStability.lean} and
+\texttt{SharpOptimality.lean} give the proofs. The file
+\texttt{Statements.lean} prints the definitions, selected statements
+and axiom dependencies.
+The rate following \eqref{eq:cap} and higher-order asymptotics
+are outside the claims of this formalization.
+
+\paragraph{How the two arguments meet.}
+The lower estimate uses polynomial observations throughout. It
+switches to a simple output only when interpolation is needed to
+test every vector in the range of the Jacobian. In the reverse
+direction the same interpolation need not be surjective at a
+collision. The proof starts with the simple-input inequality
+and retains a necessary condition on polynomial observations.
+The sparse family is inserted only after extending that condition.
+In particular the limit in \eqref{eq:k} concerns exactly the same
+set of admissible constants as the original question.
+
+\paragraph{Reproducibility.}
+The source uses Lean 4.36.0 and pins the version of the public
+formalization in \cite{FFC}. The accompanying verification script
+can export all transitive dependencies of the principal theorems
+for kernel replay. An additional exact-arithmetic script tests
+the double differences in small degrees. No experimental input
+is used in the proof.
+
+\paragraph{Research status.}
+AI assistance was used in developing the mathematical argument,
+writing the manuscript and preparing the Lean proofs. This is a
+research draft. The formal checks concern the encoded statements
+and do not establish historical priority.
+
+\newpage
+\begingroup
+\small\raggedright
+\let\oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{2pt}}
+\begin{thebibliography}{99}
+\bibitem{Eri} L. Eriksson,
+\emph{Exact Gauss--Pearson spectral decomposition of finite free
+convolutions: resolution of Hashemi's conjecture, sharp Stam--EPI
+stability, and multiplicative finite free information theory}.
+Working paper, 9 December 2026,
+\href{https://airr.science/papers/ARR-2026-13A2CEA6DA8C7R6J/versions/v1/}{AIRR 13A2C, v1}.
+\bibitem{EriB} L. Eriksson,
+\emph{Tri-geometry Calogero--Sutherland matrix Riccati laws, compact
+unitary isoperimetry, and B\'ezoutian--Schur--Hadamard reductions for
+finite free information inequalities}. Working paper, 10 December 2026,
+\href{https://airr.science/papers/ARR-2026-54VXZWBFHR9E59ES/versions/v1/}{AIRR 54VXZ, v1}.
+See also the \href{https://github.com/lluiseriksson/ffit-riccati-unitary-isoperimetry/blob/eec367a/scripts/make_figures.py\#L259-L271}{real-line example in the figure code}.
+\bibitem{FFC} \emph{FiniteFreeCurves}, Lean 4 formalization,
+\href{https://github.com/qawbecrdtey/FiniteFreeCurves/blob/09f98c8e56d7400042ab483dad58cda14842073f/FiniteFreeCurves/Outlook/Stability.lean\#L276-L295}{commit 09f98c8, stability definitions}.
+\bibitem{Fuj} K. Fujie, \emph{Regularity and convergence properties of
+finite free convolutions}, Int. J. Math. \textbf{37} (2026), 2650010.
+\arxiv{2505.15575}.
+\bibitem{GVSS} J. Garza-Vargas, N. Srivastava and Z. Stier,
+\emph{Finite free information inequalities}, \arxiv{2602.15822v2} (2026).
+\bibitem{HH} B. Hashemi and J. Hyun, \emph{When finite free curves
+split}, \arxiv{2609.10367v1} (2026), especially
+\href{https://arxiv.org/pdf/2609.10367\#page=36}{pp.~36--38}.
+\bibitem{Koi} A. Koide,
+\emph{Discriminants, Fisher information, and edge collapse in polynomial
+heat flow}. Working paper, 5 December 2026, esp.\ \S2.1.
+\href{https://doi.org/10.6084/m9.figshare.35231329.v1}{doi:10.6084/m9.figshare.35231329.v1}.
+\bibitem{KSY} D. Kunisky, D. A. Spielman and X. Yu,
+\emph{Inequalities for rank-two permanents and finite free convolutions},
+\arxiv{2608.28520v1} (2026), Theorem~3.3 and Corollary~3.4.
+\bibitem{Ma} N. Ma,
+\emph{Exact Askey-scheme spectral theory of finite free convolution
+and differentiation Jacobians: unconditional proof of Hashemi's
+dyadic Hermite semigroup conjecture, exact Laguerre and Jacobi SVD
+laws, and uniform local stability and CLT rates}. Working paper,
+26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25653832}{doi:10.5281/zenodo.25653832}.
+\bibitem{Ma14} N. Ma,
+\emph{Universal all-degree (\(d\ge4\)) truncated \(K=4\) finite free Stam
+inequality with exact Hermite rigidity, all-degree (\(d\ge5\))
+constant-shear \(K=5\) residual positivity, and the critical \(d=8\)
+hyperbolicity-vs.-moment transition in Marcus log-operator cumulants}.
+Working paper G-14, 23 December 2026, p.~3.
+\href{https://doi.org/10.5281/zenodo.25572521}{doi:10.5281/zenodo.25572521}.
+\bibitem{MSS} A. W. Marcus, D. A. Spielman and N. Srivastava,
+\emph{Finite free convolutions of polynomials}, Probab. Theory Related
+Fields \textbf{182} (2022), 807--848.
+\href{https://doi.org/10.1007/s00440-021-01105-w}{doi:10.1007/s00440-021-01105-w}.
+\bibitem{Scb} S. Schubr,
+\emph{Coefficient positivity and integrality of heat-polynomial
+discriminants}. Archive edition 9, 25 December 2026, \S\S2--3.
+\href{https://doi.org/10.5281/zenodo.25639086}{doi:10.5281/zenodo.25639086}.
+\bibitem{Sch} T. Schubert,
+\emph{Quantitative stability, exact CLT asymptotics, and \(\ell^p\)-Stam
+inequalities in finite free information theory}.
+AI-assisted working draft, 20 November 2026.
+\href{https://doi.org/10.5281/zenodo.24406109}{doi:10.5281/zenodo.24406109}.
+\href{https://github.com/trebuh-cs/finite-free-stam-stability/blob/2cb1df33b6e32b482c1879b7ef7b24f8e9351638/paper.tex\#L634-L800}{Manuscript, fixed version}.
+\bibitem{Wal} J. L. Walsh,
+\emph{On the location of the roots of certain types of polynomials},
+Trans. Amer. Math. Soc. \textbf{24} (1922), 163--180.
+\href{https://doi.org/10.1090/S0002-9947-1922-1501220-0}{doi:10.1090/S0002-9947-1922-1501220-0}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "export_file_path": "hh.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "HHS.stabilityConjecture",
+    "HHS.isStabilityConstant",
+    "HHS.fisher_stability",
+    "HHS.stam_stability",
+    "HHS.energy_eq",
+    "HHS.greatest_uniform",
+    "HHS.best_greatest",
+    "HHS.best_limit",
+    "HHS.best_infimum"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

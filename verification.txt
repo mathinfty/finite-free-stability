@@ -1,0 +1,251 @@
+Verification of finite-free-stability
+Local run, 2026-12-27 UTC
+
+The repository's verify.sh was run with prebuilt upstream dependencies,
+a fresh directory for all new modules, one thread, warnings treated as
+errors, and both optional replay stages enabled.
+
+SKIP_UPSTREAM=1 LEAN4LEAN_DIR="$PWD/lean4lean" EXPORT=1 \
+  bash verify.sh "$PWD/ffc"
+
+Lean4Lean source d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436
+The pinned upstream version, theorem types, axiom reports and selected
+replay messages follow. Temporary paths and per-declaration replay traces
+are omitted. Export hashes identify this run and need not be reproducible
+across builds. Counts include all transitive dependencies of the exports.
+
+FiniteFreeCurves 09f98c8e56d7400042ab483dad58cda14842073f
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+7eddc918fbbb02f50789ea978cc91ddd32521469e0b6761c88a379ea2f86fa96  SharpStability.lean
+'HH.weighted_fisher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.weighted_fisher_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.stam_remainder_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.stam_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.fisher_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.stam_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteFree.StabilityConjecture : ℕ → Prop :=
+fun n => ∃ c, 0 < c ∧ IsStabilityConstant n c
+def FiniteFree.IsStabilityConstant : ℕ → ℝ → Prop :=
+fun n c =>
+  ∀ (α β : Fin n → ℝ),
+    Function.Injective α →
+      Function.Injective β →
+        ∀ (u v : Fin n → ℝ),
+          (u, v) ∈ separatelyCentered n →
+            c * (4 * variance α * variance β / (variance α + variance β) ^ 2) * sqDistSplitLocus α β (u, v) ≤
+              defect α β u v
+def HHS.sharp : ℕ → ℝ :=
+fun n => (4 - 2 * √3) / ↑n
+@HHS.energy_eq : ∀ {d : ℕ} (a b : HHS.Vec (d + 2)) (φ : HHS.Obs),
+  HHS.es (HHS.edgeG a b φ φ) = 4 * ↑(d + 2) ^ 2 * HHS.sq (HHS.obsOut a b φ) - 4 * ↑(d + 2) * HHS.msq (HHS.obsH a b φ)
+@HHS.sharp_dual : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (a b : HHS.Vec n) (φ : HHS.Obs),
+      HHS.Centered a →
+        HHS.Centered b →
+          0 < HHS.sq a →
+            0 < HHS.sq b →
+              HHS.Centered (HHS.obsOut a b φ) →
+                HHS.dot (rootMap a b) (HHS.obsOut a b φ) = 0 →
+                  HHS.sq (HHS.obsSlope a b φ) + HHS.sq (HHS.obsSlope b a φ) ≤
+                    (1 - HHS.sharp n * (4 * HHS.sq a * HHS.sq b / (HHS.sq a + HHS.sq b) ^ 2)) *
+                      HHS.sq (HHS.obsOut a b φ)
+@HHS.isStabilityConstant : ∀ {n : ℕ}, 3 ≤ n → IsStabilityConstant n (HHS.sharp n)
+@HHS.stabilityConjecture : ∀ {n : ℕ}, 3 ≤ n → StabilityConjecture n
+@HHS.fisher_stability : ∀ {n : ℕ} {a b : Fin n → ℝ},
+  3 ≤ n →
+    Function.Injective a →
+      Function.Injective b →
+        ∀ (t : ℝ),
+          HHS.sharp n * (4 * variance a * variance b / (variance a + variance b) ^ 2) *
+              (t ^ 2 * fisherInfo a + (1 - t) ^ 2 * fisherInfo b - 1 / (variance a + variance b)) ≤
+            t ^ 2 * fisherInfo a + (1 - t) ^ 2 * fisherInfo b - fisherInfo (rootMap a b)
+@HHS.stam_stability : ∀ {n : ℕ} {a b : Fin n → ℝ},
+  3 ≤ n →
+    Function.Injective a →
+      Function.Injective b →
+        HHS.sharp n * (4 * variance a * variance b / (variance a + variance b) ^ 2) *
+            (1 - (invFisher a + invFisher b) / (variance a + variance b)) ≤
+          1 - (invFisher a + invFisher b) * fisherInfo (rootMap a b)
+'HHS.sharp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.isStabilityConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.stabilityConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.fisher_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.stam_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+80d86612c61efd0f668a489ae99cf9d8b834aead801783c7822374a1581c7fa2  SharpOptimality.lean
+def HHS.best : ℕ → ℝ :=
+fun n => sSup {c | IsStabilityConstant n c}
+HHS.greatest_uniform : IsGreatest {k | ∀ (n : ℕ), 3 ≤ n → IsStabilityConstant n (k / ↑n)} (4 - 2 * √3)
+HHS.uniform_upper {k : ℝ} (h : ∃ᶠ (n : ℕ) in atTop, IsStabilityConstant n (k / ↑n)) : k ≤ 4 - 2 * √3
+HHS.best_greatest {n : ℕ} (hn : 3 ≤ n) : IsGreatest {c | IsStabilityConstant n c} (HHS.best n)
+HHS.best_lower {n : ℕ} (hn : 3 ≤ n) : 4 - 2 * √3 ≤ ↑n * HHS.best n
+HHS.best_limit : Tendsto (fun n => ↑n * HHS.best n) atTop (𝓝 (4 - 2 * √3))
+HHS.best_infimum : IsGLB ((fun n => ↑n * HHS.best n) '' Set.Ici 3) (4 - 2 * √3)
+'HHS.best_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.greatest_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.best_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.best_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHS.best_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+1e8506534456f0a667c5a17513dc2a4fb40c774dd23817700bef0a2764198147  Statements.lean
+def FiniteFree.rootMap : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Fin n → ℝ :=
+fun {n} α β => FiniteFree.sortedRoots n (FiniteFree.conv n (FiniteFree.rootPoly α) (FiniteFree.rootPoly β))
+def FiniteFree.jacobian : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) × (Fin n → ℝ) →L[ℝ] Fin n → ℝ :=
+fun {n} α β => fderiv ℝ (fun w => FiniteFree.rootMap w.1 w.2) (α, β)
+def FiniteFree.defect : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) → ℝ :=
+fun {n} α β u v =>
+  ∑ i, u i ^ 2 + ∑ i, v i ^ 2 - ∑ i, (FiniteFree.jacobian α β) (u, v) i ^ 2 +
+    (2 * ↑n * Finset.univ.expect fun i => u i) * Finset.univ.expect fun i => v i
+def FiniteFree.variance : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} ρ => Finset.univ.expect fun i => Fintype.balance ρ i ^ 2
+def FiniteFree.separatelyCentered : (n : ℕ) → Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
+fun n => { carrier := {w | ∑ i, w.1 i = 0 ∧ ∑ i, w.2 i = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def FiniteFree.splitLocus : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
+fun {n} α β => Submodule.span ℝ {(1, 0), (0, 1), (Fintype.balance α, Fintype.balance β)}
+def FiniteFree.sqDistSplitLocus : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) × (Fin n → ℝ) → ℝ :=
+fun {n} α β w => ⨅ z, ∑ i, (w.1 i - (↑z).1 i) ^ 2 + ∑ i, (w.2 i - (↑z).2 i) ^ 2
+def FiniteFree.IsStabilityConstant : ℕ → ℝ → Prop :=
+fun n c =>
+  ∀ (α β : Fin n → ℝ),
+    Function.Injective α →
+      Function.Injective β →
+        ∀ (u v : Fin n → ℝ),
+          (u, v) ∈ FiniteFree.separatelyCentered n →
+            c *
+                  (4 * FiniteFree.variance α * FiniteFree.variance β /
+                    (FiniteFree.variance α + FiniteFree.variance β) ^ 2) *
+                FiniteFree.sqDistSplitLocus α β (u, v) ≤
+              FiniteFree.defect α β u v
+def FiniteFree.StabilityConjecture : ℕ → Prop :=
+fun n => ∃ c, 0 < c ∧ FiniteFree.IsStabilityConstant n c
+@HHS.sharp_pos : ∀ {n : ℕ}, 3 ≤ n → 0 < HHS.sharp n
+'HHS.sharp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.stabilityConjecture : ∀ {n : ℕ}, 3 ≤ n → FiniteFree.StabilityConjecture n
+'HHS.stabilityConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.isStabilityConstant : ∀ {n : ℕ}, 3 ≤ n → FiniteFree.IsStabilityConstant n (HHS.sharp n)
+'HHS.isStabilityConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.stam_stability : ∀ {n : ℕ} {a b : Fin n → ℝ},
+  3 ≤ n →
+    Function.Injective a →
+      Function.Injective b →
+        HHS.sharp n *
+              (4 * FiniteFree.variance a * FiniteFree.variance b /
+                (FiniteFree.variance a + FiniteFree.variance b) ^ 2) *
+            (1 - (FiniteFree.invFisher a + FiniteFree.invFisher b) / (FiniteFree.variance a + FiniteFree.variance b)) ≤
+          1 - (FiniteFree.invFisher a + FiniteFree.invFisher b) * FiniteFree.fisherInfo (FiniteFree.rootMap a b)
+'HHS.stam_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.fisher_stability : ∀ {n : ℕ} {a b : Fin n → ℝ},
+  3 ≤ n →
+    Function.Injective a →
+      Function.Injective b →
+        ∀ (t : ℝ),
+          HHS.sharp n *
+                (4 * FiniteFree.variance a * FiniteFree.variance b /
+                  (FiniteFree.variance a + FiniteFree.variance b) ^ 2) *
+              (t ^ 2 * FiniteFree.fisherInfo a + (1 - t) ^ 2 * FiniteFree.fisherInfo b -
+                1 / (FiniteFree.variance a + FiniteFree.variance b)) ≤
+            t ^ 2 * FiniteFree.fisherInfo a + (1 - t) ^ 2 * FiniteFree.fisherInfo b -
+              FiniteFree.fisherInfo (FiniteFree.rootMap a b)
+'HHS.fisher_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.energy_eq : ∀ {d : ℕ} (a b : HHS.Vec (d + 2)) (φ : HHS.Obs),
+  HHS.es (HHS.edgeG a b φ φ) = 4 * ↑(d + 2) ^ 2 * HHS.sq (HHS.obsOut a b φ) - 4 * ↑(d + 2) * HHS.msq (HHS.obsH a b φ)
+'HHS.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.sharp_dual : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (a b : HHS.Vec n) (φ : HHS.Obs),
+      HHS.Centered a →
+        HHS.Centered b →
+          0 < HHS.sq a →
+            0 < HHS.sq b →
+              HHS.Centered (HHS.obsOut a b φ) →
+                HHS.dot (FiniteFree.rootMap a b) (HHS.obsOut a b φ) = 0 →
+                  HHS.sq (HHS.obsSlope a b φ) + HHS.sq (HHS.obsSlope b a φ) ≤
+                    (1 - HHS.sharp n * (4 * HHS.sq a * HHS.sq b / (HHS.sq a + HHS.sq b) ^ 2)) *
+                      HHS.sq (HHS.obsOut a b φ)
+'HHS.sharp_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.mixed_bound : ∀ {n : ℕ} {a b : HHS.Vec n},
+  3 ≤ n →
+    HHS.Centered a →
+      HHS.Centered b →
+        ∀ (φ : HHS.Obs),
+          HHS.Centered (HHS.obsOut a b φ) →
+            ∀ (Z : HHS.Mat n),
+              HHS.Bal Z →
+                ∀ (t : ℝ),
+                  2 * t * HHS.innerM (HHS.wedge a b (HHS.obsSlope a b φ) (HHS.obsSlope b a φ)) Z ≤
+                    t ^ 2 * (HHS.sq (HHS.obsOut a b φ) - (HHS.sq (HHS.obsSlope a b φ) + HHS.sq (HHS.obsSlope b a φ))) +
+                      HHS.cost a b Z
+'HHS.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+HHS.greatest_uniform : IsGreatest {k | ∀ (n : ℕ), 3 ≤ n → FiniteFree.IsStabilityConstant n (k / ↑n)} (4 - 2 * √3)
+'HHS.greatest_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.uniform_upper : ∀ {k : ℝ}, (∃ᶠ (n : ℕ) in Filter.atTop, FiniteFree.IsStabilityConstant n (k / ↑n)) → k ≤ 4 - 2 * √3
+'HHS.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.best_greatest : ∀ {n : ℕ}, 3 ≤ n → IsGreatest {c | FiniteFree.IsStabilityConstant n c} (HHS.best n)
+'HHS.best_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HHS.best_lower : ∀ {n : ℕ}, 3 ≤ n → 4 - 2 * √3 ≤ ↑n * HHS.best n
+'HHS.best_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+HHS.best_limit : Filter.Tendsto (fun n => ↑n * HHS.best n) Filter.atTop (nhds (4 - 2 * √3))
+'HHS.best_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HHS.best_infimum : IsGLB ((fun n => ↑n * HHS.best n) '' Set.Ici 3) (4 - 2 * √3)
+'HHS.best_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HH.weighted_fisher : ∀ {n : ℕ} {a b : Fin n → ℝ} {c : ℝ},
+  2 ≤ n →
+    FiniteFree.IsStabilityConstant n c →
+      Function.Injective a →
+        Function.Injective b →
+          ∀ (t : ℝ),
+            c *
+                  (4 * FiniteFree.variance a * FiniteFree.variance b /
+                    (FiniteFree.variance a + FiniteFree.variance b) ^ 2) *
+                (t ^ 2 * FiniteFree.fisherInfo a + (1 - t) ^ 2 * FiniteFree.fisherInfo b -
+                  1 / (FiniteFree.variance a + FiniteFree.variance b)) ≤
+              t ^ 2 * FiniteFree.fisherInfo a + (1 - t) ^ 2 * FiniteFree.fisherInfo b -
+                FiniteFree.fisherInfo (FiniteFree.rootMap a b)
+'HH.weighted_fisher' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HH.stam_101 : ∀ {n : ℕ} {a b : Fin n → ℝ} {c : ℝ},
+  2 ≤ n →
+    FiniteFree.IsStabilityConstant n c →
+      Function.Injective a →
+        Function.Injective b →
+          c *
+                (4 * FiniteFree.variance a * FiniteFree.variance b /
+                  (FiniteFree.variance a + FiniteFree.variance b) ^ 2) *
+              (1 -
+                (FiniteFree.invFisher a + FiniteFree.invFisher b) / (FiniteFree.variance a + FiniteFree.variance b)) ≤
+            1 - (FiniteFree.invFisher a + FiniteFree.invFisher b) * FiniteFree.fisherInfo (FiniteFree.rootMap a b)
+'HH.stam_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean elaboration complete.
+
+replaying SharpStability
+replaying SharpOptimality
+Both modules replayed by leanchecker.
+acbcb1573597b5b14adcd1c61ac77f7e58dde750de5a684768b426260f1509fb  lean4lean (executable)
+replaying SharpStability
+checked 330 declarations
+replaying SharpOptimality
+checked 168 declarations
+Both modules replayed by Lean4Lean.
+Exporting HHS.sharp_pos HHS.stabilityConjecture HHS.isStabilityConstant HHS.stam_stability HHS.fisher_stability HHS.energy_eq HHS.sharp_dual HHS.greatest_uniform HHS.uniform_upper HHS.best_greatest HHS.best_lower HHS.best_limit HHS.best_infimum
+  7071013 379832667 hh.ndjson
+968ce3f6854672b8fc0a5ec631ef7885df2c517801d064cea01f97e1e82c157e  hh.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+Lean default kernel accepts the solution
+nanoda_bin 0.4.17
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 53772 declarations with no errors
+Full proof closure accepted by both checkers.
+
+Additional exact-arithmetic tests
+Python 3.11.0
+degree 1 passed. Running total 0 ordered tests with i<k and j<l.
+degree 2 passed. Running total 6 ordered tests with i<k and j<l.
+degree 3 passed. Running total 60 ordered tests with i<k and j<l.
+degree 4 passed. Running total 276 ordered tests with i<k and j<l.
+degree 5 passed. Running total 876 ordered tests with i<k and j<l.
+degree 6 passed. Running total 2226 ordered tests with i<k and j<l.
+degree 7 passed. Running total 4872 ordered tests with i<k and j<l.
+degree 8 passed. Running total 9576 ordered tests with i<k and j<l.
+All raw cofactor, mixed and Bezout identities passed exactly.
